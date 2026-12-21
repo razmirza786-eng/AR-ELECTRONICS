@@ -40,7 +40,8 @@ function normalizeProduct(d) {
   const p = d.data();
   return { id:d.id, name:p.name || "", cat:p.category || p.cat || "Other Electronics",
     price:Number(p.price || 0), installmentPrice:Number(p.installmentPrice || 0),
-    description:p.description || "", tag:p.tag || "FEATURED", img:p.imageUrl || p.img || "" };
+    description:p.description || "", tag:p.tag || "FEATURED", img:p.imageUrl || p.img || "",
+    active:p.active !== false };
 }
 function setStatus(text, ok=false) {
   const el = $("connectionStatus");
@@ -71,7 +72,7 @@ function renderProducts() {
   let list=products.filter(p=>
     (selectedCategory==="All"||p.cat===selectedCategory) &&
     (category==="All"||p.cat===category) &&
-    (p.name.toLowerCase().includes(queryText)||p.cat.toLowerCase().includes(queryText))
+    (p.name.toLowerCase().includes(queryText)||p.cat.toLowerCase().includes(queryText)||p.description.toLowerCase().includes(queryText))
   );
   if(sort==="low") list.sort((a,b)=>a.price-b.price);
   if(sort==="high") list.sort((a,b)=>b.price-a.price);
