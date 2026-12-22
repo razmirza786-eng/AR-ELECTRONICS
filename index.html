@@ -1,1 +1,280 @@
 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="AR Electronics Pakistan - Shop mobiles, laptops, TVs and home appliances on monthly installments.">
+<meta name="theme-color" content="#071426">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<title>AR ELECTRONICS | Premium Tech Store Pakistan</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+<div class="topbar"><span>✦</span> WELCOME TO AR ELECTRONICS <span class="topbar-sep">/</span> EASY MONTHLY INSTALLMENTS <span class="topbar-sep">/</span> DELIVERING ACROSS PAKISTAN</div>
+<div id="connectionStatus" class="connection-status">Connecting to store…</div>
+
+<header class="header">
+  <a class="brand" href="#home" aria-label="AR Electronics home">
+      <span class="brand-mark">AR</span>
+      <span class="brand-copy"><strong>AR</strong><em>ELECTRONICS</em></span>
+    </a>
+
+  <button class="mobile-toggle" id="menuBtn"><i data-lucide="menu"></i></button>
+
+  <nav id="nav">
+    <a href="#home">Home</a>
+    <a href="#categories">Categories</a>
+    <a href="#shop">Shop</a>
+    <a href="#deals">Deals</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <div class="header-buttons">
+    <button id="wishOpen" aria-label="Wishlist"><i data-lucide="heart"></i></button>
+    <button id="cartOpen" aria-label="Cart">
+      <i data-lucide="shopping-bag"></i><span id="cartCount">0</span>
+    </button>
+  </div>
+</header>
+
+<div class="category-bar">
+  <button data-cat="All">All Products</button>
+  <button data-cat="Mobiles">Mobiles</button>
+  <button data-cat="Laptops">Laptops</button>
+  <button data-cat="LED TVs">LED TVs</button>
+  <button data-cat="Fans">Fans</button>
+  <button data-cat="Speakers">Speakers</button>
+  <button data-cat="Deep Freezers">Deep Freezers</button>
+  <button data-cat="Air Conditioners">Air Conditioners</button>
+  <button data-cat="Motorcycles">Motorcycles</button>
+  <button data-cat="Room Coolers">Room Coolers</button>
+  <button data-cat="Microwave Ovens">Microwave Ovens</button>
+  <button data-cat="Refrigerators">Refrigerators</button>
+  <button data-cat="Washing Machines">Washing Machines</button>
+  <button data-cat="Kitchen Appliances">Kitchen Appliances</button>
+  <button data-cat="Airpods">Airpods</button>
+  <button data-cat="Shandaar EID Deals">EID Deals</button>
+</div>
+
+<section class="ke-promo" aria-label="Installment promotion">
+  <div class="ke-promo-copy"><span>AR ELECTRONICS • EASY INSTALLMENTS</span><h2>Get the tech you want.<br><em>Pay month by month.</em></h2><p>Browse product-wise monthly plans, advance payments and durations.</p><a href="#shop" class="btn primary">EXPLORE INSTALLMENTS</a></div>
+  <div class="ke-promo-art"><span>MONTHLY</span><strong>QIST</strong><small>Plans shown on every product</small></div>
+</section>
+
+<main>
+<section class="hero" id="home">
+  <div class="hero-content">
+    <span class="eyebrow"><i data-lucide="sparkles"></i> YOUR TECHNOLOGY DESTINATION</span>
+    <h1>Upgrade Your<br>World With <span>Technology.</span></h1>
+    <p>Discover premium mobiles, laptops, smart TVs and home appliances at AR Electronics.</p>
+    <div class="hero-actions">
+      <a class="btn primary" href="#shop">SHOP NOW <i data-lucide="arrow-right"></i></a>
+      <a class="btn secondary" href="#categories">EXPLORE CATEGORIES</a>
+    </div>
+    <div class="hero-trust">
+      <span><i data-lucide="shield-check"></i> Quality Products</span>
+      <span><i data-lucide="truck"></i> Pakistan Delivery</span>
+    </div>
+  </div>
+  <div class="hero-art">
+    <div class="art-circle"></div>
+    <div class="art-icons">
+      <i data-lucide="smartphone"></i>
+      <i data-lucide="headphones"></i>
+      <i data-lucide="laptop"></i>
+    </div>
+    <div class="art-caption"><strong>AR ELECTRONICS</strong><br><b>POWERING YOUR DIGITAL WORLD</b></div>
+  </div>
+</section>
+
+<section class="benefits">
+  <div><i data-lucide="truck"></i><span><b>Fast Delivery</b><small>Across Pakistan</small></span></div>
+  <div><i data-lucide="badge-check"></i><span><b>Quality Products</b><small>Shop with confidence</small></span></div>
+  <div><i data-lucide="wallet"></i><span><b>Easy Installments</b><small>Clear monthly plans</small></span></div>
+  <div><i data-lucide="headset"></i><span><b>Customer Support</b><small>Here to help</small></span></div>
+</section>
+
+<section class="section" id="categories">
+  <div class="section-title">
+    <div><span class="eyebrow">FIND WHAT YOU NEED</span><h2>Shop Categories</h2></div>
+  </div>
+  <div class="category-grid">
+    <button class="category-card" data-cat="Mobiles"><i data-lucide="smartphone"></i><b>Mobiles</b><small>Smartphones & tablets</small></button>
+    <button class="category-card" data-cat="Laptops"><i data-lucide="laptop"></i><b>Laptops</b><small>Work & study</small></button>
+    <button class="category-card" data-cat="Refrigerators"><i data-lucide="refrigerator"></i><b>Refrigerators</b><small>Cooling appliances</small></button>
+    <button class="category-card" data-cat="LED TVs"><i data-lucide="tv"></i><b>LED TVs</b><small>Smart entertainment</small></button>
+    <button class="category-card" data-cat="Fans"><i data-lucide="fan"></i><b>Fans</b><small>Ceiling fans</small></button>
+    <button class="category-card" data-cat="Washing Machines"><i data-lucide="washing-machine"></i><b>Washing Machines</b><small>Laundry</small></button>
+    <button class="category-card" data-cat="Speakers"><i data-lucide="speaker"></i><b>Speakers</b><small>Audio systems</small></button>
+    <button class="category-card" data-cat="Deep Freezers"><i data-lucide="snowflake"></i><b>Deep Freezers</b><small>Deep cooling</small></button>
+    <button class="category-card" data-cat="Microwave Ovens"><i data-lucide="microwave"></i><b>Microwave Ovens</b><small>Kitchen</small></button>
+    <button class="category-card" data-cat="Air Conditioners"><i data-lucide="wind"></i><b>Air Conditioners</b><small>Cooling</small></button>
+    <button class="category-card" data-cat="Motorcycles"><i data-lucide="bike"></i><b>Motorcycles</b><small>Ride options</small></button>
+    <button class="category-card" data-cat="Kitchen Appliances"><i data-lucide="blender"></i><b>Kitchen Appliances</b><small>Home essentials</small></button>
+    <button class="category-card" data-cat="Airpods"><i data-lucide="headphones"></i><b>Airpods</b><small>Wireless audio</small></button>
+    <button class="category-card" data-cat="Shandaar EID Deals"><i data-lucide="gift"></i><b>Shandaar EID Deals</b><small>Special offers</small></button>
+  </div>
+</section>
+
+<section class="deal" id="deals">
+  <div>
+    <span class="eyebrow">AR ELECTRONICS COLLECTION</span>
+    <h2>Great Technology.<br>Easy Monthly Plans.</h2>
+    <p>Find your favourite electronics in one place.</p>
+    <a href="#shop" class="btn primary">EXPLORE PRODUCTS <i data-lucide="arrow-right"></i></a>
+  </div>
+  <div class="deal-icon"><i data-lucide="headphones"></i></div>
+</section>
+
+<section class="section shop-section" id="shop">
+  <div class="section-title">
+    <div><span class="eyebrow">OUR PRODUCT COLLECTION</span><h2>Explore Products</h2></div>
+    <span id="resultCount"></span>
+  </div>
+
+  <div class="filters">
+    <div class="search">
+      <i data-lucide="search"></i>
+      <input id="search" placeholder="Search mobile, laptop, TV...">
+    </div>
+    <select id="filter">
+      <option value="All">All Categories</option>
+      <option value="Mobiles">Mobiles</option><option value="Laptops">Laptops</option>
+      <option value="LED TVs">LED TVs</option><option value="Fans">Fans</option>
+      <option value="Speakers">Speakers</option><option value="Deep Freezers">Deep Freezers</option>
+      <option value="Air Conditioners">Air Conditioners</option><option value="Motorcycles">Motorcycles</option>
+      <option value="Room Coolers">Room Coolers</option><option value="Microwave Ovens">Microwave Ovens</option>
+      <option value="Refrigerators">Refrigerators</option><option value="Washing Machines">Washing Machines</option>
+      <option value="Kitchen Appliances">Kitchen Appliances</option><option value="Airpods">Airpods</option>
+      <option value="Shandaar EID Deals">EID Deals</option>
+    </select>
+    <select id="sort">
+      <option value="featured">Featured</option>
+      <option value="low">Monthly Qist: Low to High</option>
+      <option value="high">Monthly Qist: High to Low</option>
+    </select>
+  </div>
+
+  <div class="products" id="products"></div>
+  <div id="storePackages" class="store-packages" aria-live="polite"></div>
+  <div class="no-results" id="noResults" hidden>No products found.</div>
+</section>
+
+<section class="newsletter">
+  <div>
+    <span class="eyebrow">STAY CONNECTED</span>
+    <h2>Need Help Choosing?</h2>
+    <p>Contact AR Electronics for product information and orders.</p>
+  </div>
+  <a class="btn primary" id="contactWhatsApp" target="_blank" rel="noopener">
+    CONTACT ON WHATSAPP <i data-lucide="message-circle"></i>
+  </a>
+</section>
+</main>
+
+
+<footer id="contact">
+  <div class="footer-grid">
+
+    <div>
+      <a class="brand footer-brand" href="#home" aria-label="AR Electronics home">
+        <span class="brand-mark">AR</span>
+        <span class="brand-copy"><strong>AR</strong><em>ELECTRONICS</em></span>
+      </a>
+      <p>Your destination for mobiles, computers, electronics and home appliances in Pakistan. Smart choices. Better technology.</p>
+    </div>
+
+    <div>
+      <h3>Quick Links</h3>
+      <a href="#home">Home</a>
+      <a href="#shop">Shop</a>
+      <a href="#categories">Categories</a>
+    </div>
+
+    <div>
+      <h3>Customer Care</h3>
+      <a href="#contact">Contact</a>
+      <a href="#contact">Delivery Information</a>
+      <a href="#contact">Returns Policy</a>
+    </div>
+
+    <div>
+      <h3>Contact Us</h3>
+      <p>Pakistan</p>
+      <p>WhatsApp: +92 345 3052048</p>
+      <p>Monthly installment plans</p>
+      <a href="admin.html">Admin Login</a>
+    </div>
+
+  </div>
+
+  <div class="copyright">
+    © 2026 AR Electronics. All rights reserved.
+  </div>
+</footer>
+
+
+<div class="overlay" id="cartPanel">
+  <aside class="drawer">
+    <div class="drawer-head"><h2>Your Cart</h2><button data-close="cartPanel"><i data-lucide="x"></i></button></div>
+    <div id="cartItems"></div>
+    <div class="cart-bottom">
+      <div class="total-line"><span>Plan summary</span><b id="cartTotal">Installment plans</b></div>
+      <small>Delivery charges will be confirmed by the store.</small>
+      <button class="btn primary full" id="goCheckout">CONTINUE TO CHECKOUT</button>
+    </div>
+  </aside>
+</div>
+
+<div class="overlay" id="wishPanel">
+  <aside class="drawer">
+    <div class="drawer-head"><h2>My Wishlist</h2><button data-close="wishPanel"><i data-lucide="x"></i></button></div>
+    <div id="wishItems"></div>
+  </aside>
+</div>
+
+<div class="overlay" id="checkoutPanel">
+  <div class="modal">
+    <div class="drawer-head"><h2>Place Your Order</h2><button data-close="checkoutPanel"><i data-lucide="x"></i></button></div>
+    <form id="orderForm">
+      <label>Full Name</label>
+      <input name="name" required maxlength="80" placeholder="Your name">
+
+      <label>Phone Number</label>
+      <input name="phone" type="tel" required pattern="[0-9+() -]{10,18}" placeholder="03XXXXXXXXX">
+
+      <label>Email (optional)</label>
+      <input name="email" type="email" placeholder="Your email">
+
+      <label>City</label>
+      <select name="city" required>
+        <option value="">Select city</option>
+        <option>Karachi</option><option>Lahore</option><option>Islamabad</option>
+        <option>Rawalpindi</option><option>Hyderabad</option><option>Faisalabad</option>
+        <option>Multan</option><option>Peshawar</option><option>Quetta</option><option>Other</option>
+      </select>
+
+      <label>Complete Address</label>
+      <textarea name="address" required maxlength="500" placeholder="House number, street, area..."></textarea>
+
+      <label>Payment Method</label>
+      <select name="payment" required>
+        <option value="Cash on Delivery">Cash on Delivery</option>
+        <option value="Online Payment - Confirm with store">Online Payment (contact store for instructions)</option>
+      </select>
+
+      <div class="total-line order-total"><span>Plan summary</span><b id="orderTotal">Installment plans</b></div>
+      <button class="btn primary full" type="submit">SEND ORDER ON WHATSAPP <i data-lucide="message-circle"></i></button>
+      <small>Order message will open in WhatsApp. Press Send to submit it to the store.</small>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script type="module" src="script.js"></script>
+</body>
+</html>
