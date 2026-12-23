@@ -1,1 +1,150 @@
 
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AR Electronics | Easy Monthly Installments</title>
+<style>
+:root{--n:#071426;--a:#ffb000;--bg:#f3f5f8;--c:#fff;--t:#132033;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1420;--c:#172235;--t:#e8edf5;color-scheme:dark}}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{font-family:system-ui,sans-serif;background:var(--bg);color:var(--t);padding-bottom:64px}
+a{color:inherit;text-decoration:none}button,input{font:inherit}
+.top{background:var(--a);color:#071426;font-size:13px;text-align:center;padding:6px}
+header{position:sticky;top:0;z-index:5;background:var(--n);color:#fff;display:flex;gap:12px;padding:12px 4%;align-items:center;flex-wrap:wrap}
+header b{font-size:21px}header input{flex:1;min-width:160px;padding:10px 14px;border:0;border-radius:8px}
+.btn{background:var(--a);color:#071426;border:0;border-radius:8px;padding:10px 14px;font-weight:700;cursor:pointer}
+main{max-width:1200px;margin:auto;padding:0 14px}
+.hero{background:var(--n);color:#fff;border-radius:14px;padding:44px 26px;margin:14px 0}
+.hero h1{font-size:clamp(26px,5vw,44px);max-width:16ch;margin-bottom:16px}
+.perks,.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.perks div,.cats button{background:var(--c);color:var(--t);border:0;border-radius:10px;padding:14px;text-align:center;font-weight:600}
+.cats button{cursor:pointer;border-bottom:3px solid var(--a)}
+h2{margin:30px 0 12px;display:flex;justify-content:space-between;align-items:center;font-size:22px}h2 button{font-size:13px}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(165px,23%,230px);gap:12px;overflow-x:auto;padding-bottom:8px}
+.all .rail{grid-auto-flow:row;grid-template-columns:repeat(auto-fill,minmax(165px,1fr))}
+.p{background:var(--c);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.img{aspect-ratio:1;background:#fff;color:#8a94a6;border-radius:8px;display:grid;place-items:center;overflow:hidden}
+.img img{width:100%;height:100%;object-fit:contain}
+.p h3{font-size:14px;flex:1}.q{font-size:13px}.q b{display:block;font-size:15px}
+footer{background:var(--n);color:#fff;margin-top:36px;padding:28px 4%;line-height:2}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--n);color:#fff;display:flex;justify-content:space-around;padding:14px;z-index:6}
+dialog{margin:auto;width:min(94vw,420px);border:0;border-radius:12px;padding:18px;background:var(--c);color:var(--t)}
+dialog input{width:100%;padding:10px;margin:5px 0}dialog li{margin:6px 0}
+.pv{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-top:16px}.pv>div:last-child{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+table{width:100%;border-collapse:collapse}td{border-bottom:1px solid #8884;padding:9px 0}
+[hidden]{display:none!important}
+</style></head><body>
+<div class="top">Easy monthly installments. Delivery across Pakistan.</div>
+<header><b>AR Electronics</b><input id="s" type="search" placeholder="Search products" aria-label="Search products"><button class="btn" id="open">Cart (<span id="n">0</span>)</button></header>
+<main>
+<div id="home">
+<section class="hero" id="top"><h1>Take it home today, pay month by month</h1><a class="btn" href="#shop">See products</a></section>
+<div class="perks"><div>Easy verification</div><div>Fast delivery</div><div>Quality products</div><div>WhatsApp support</div></div>
+<h2>Categories</h2><div class="cats" id="cats"></div>
+<div id="shop"></div>
+</div>
+<div id="pv" hidden></div>
+</main>
+<footer id="contact"><b>AR Electronics</b><br>Mobiles, laptops, LED TVs and home appliances on installments.<br>WhatsApp: <a href="https://wa.me/923453052048">+92 345 3052048</a><br><a href="#i-About us">About us</a> · <a href="#i-Verification process">Verification process</a> · <a href="#i-Delivery">Delivery</a> · <a href="#i-Returns">Returns</a> · <a href="#i-Track order">Track order</a></footer>
+<nav><a href="#top">Home</a><a href="#shop">Shop</a><a href="#cats">Categories</a><a href="https://wa.me/923453052048">WhatsApp</a></nav>
+<dialog id="d"><h3>Your cart</h3><ul id="list"></ul>
+<input id="nm" placeholder="Full name"><input id="ph" type="tel" placeholder="Phone number"><input id="ad" placeholder="City and address">
+<button class="btn" id="send">Order on WhatsApp</button> <button class="btn" id="x">Close</button></dialog>
+<script>
+// PRODUCTS: [category, name, advance, monthly, months, imageURL]
+// Apni qeemat aur apni tasveer yahan likhein. 0 = "WhatsApp par poochein"
+const P=[
+["Mobiles","Decode Evo 4GB/128GB",0,4399,11,""],
+["Mobiles","Itel A300+ 6GB/128GB",0,7499,11,""],
+["Mobiles","Infinix Note 60 Pro 16GB/256GB",45900,13499,12,""],
+["Mobiles","Tecno Spark 50C 4GB/128GB",9900,7499,10,""],
+["Mobiles","Sego Hot100 4GB/128GB",4500,4499,10,""],
+["Mobiles","Realme C100i 6GB/128GB",9900,8599,10,""],
+["Mobiles","Samsung A17 8GB/256GB",26899,7899,12,""],
+["Mobiles","Vivo Y-500 8GB/256GB",37900,9899,12,""],
+["Mobiles","Xiaomi Redmi 17 5G 4GB/128GB",15900,9299,10,""],
+["Mobiles","Decode Cygnal 4GB/64GB",0,3899,11,""],
+["Mobiles","Itel A200 8GB/128GB",0,4899,11,""],
+["Mobiles","Infinix Hot 70 Pro 8GB/128GB",28900,8199,12,""],
+["Mobiles","Tecno Pova Curve 2 8GB/256GB",34900,9899,12,""],
+["Mobiles","Realme C100i 4GB/128GB",8900,6899,10,""],
+["Mobiles","Samsung A07 6GB/128GB",14900,6699,10,""],
+["LED TVs","ODEN VMAX 55 inch",50000,8349,12,""],
+["LED TVs","ODEN VMAX 50 inch",39800,8349,12,""],
+["LED TVs","ODEN K945 43 inch FHD",12900,6099,12,""],
+["LED TVs","ODEN K935 43 inch FHD",11900,6099,12,""],
+["LED TVs","ODEN K845 40 inch UHD",9900,5499,12,""],
+["LED TVs","ODEN K835 40 inch 4K",9900,5899,12,""],
+["LED TVs","ODEN K645 32 inch HD",5200,5199,12,""],
+["LED TVs","ODEN K635 32 inch FHD",4500,4499,12,""],
+["Refrigerators","Haier HRF-538 Twin Inverter IOT",44900,11899,12,""],
+["Refrigerators","Haier HRF-538 IFGA/IFRA/IFPA",41900,11899,12,""],
+["Refrigerators","Haier HRF-438 IFGA/IFRA/IFPA",37900,9799,12,""],
+["Refrigerators","Haier HRF-418 IPRA/IPGA",36900,9399,12,""],
+["Refrigerators","Haier HRF-398 IFGA/IFRA/IFPA",35900,9399,12,""],
+["Refrigerators","Haier HRF-346 IPRA",28900,8899,12,""],
+["Refrigerators","Haier HRF-346 IFGA/IFRA",34900,8899,12,""],
+["Refrigerators","Haier HRF-346 EPB/EPR/EPCG E-Star",28900,8299,12,""],
+["Refrigerators","Haier HRF-316 IPRA/IPGA",28900,8299,12,""],
+["Refrigerators","Haier HRF-316 IFGA/IFRA/IFPA",30900,8899,12,""],
+["Refrigerators","Haier HRF-316 EPB/EPR E-Star",27900,7899,12,""],
+["Refrigerators","Haier HRF-276 IPRA/IPGA",26900,7499,12,""],
+["Refrigerators","Haier HRF-276 EPG/EPR/EPB E-Star",24900,7099,12,""],
+["Refrigerators","Haier HRF-246 IPRA Inverter",23900,7099,12,""],
+["Refrigerators","Haier HRF-246 EPG/EPR/EPB E-Star",21900,6799,12,""],
+["Washing Machines","Haier HWM 85-1269 8.5 KG",14900,6899,10,""],
+["Washing Machines","Haier HWM 80-1217 8 KG",3300,3299,9,""],
+["Washing Machines","Haier HWM 130-1217 12 KG",4300,4299,9,""],
+["Washing Machines","Haier HWM 120-826 12 KG",24900,8799,10,""],
+["Washing Machines","Haier HWM 100-826 10 KG",19900,7499,10,""],
+["Washing Machines","Haier HWM 100-196G 10 KG",5400,5399,9,""],
+["Laptops","HP EliteBook 840 G8 i5 11th 256GB",24900,8599,10,""],
+["Laptops","Dell 5470 i5 6th 8/256GB",6000,5999,9,""],
+["Laptops","Lenovo T14 i5 10th 8/256GB",18900,6899,10,""],
+["Laptops","HP EliteBook 840 G7 i5 10th 256GB",19900,8599,10,""],
+["Laptops","Dell 5500 i5 8th 8/256GB",15900,6899,10,""],
+["Laptops","HP EliteBook 850 G5 i5 8th 256GB",19900,7599,10,""],
+["Laptops","Dell 5400 i5 8th 8/256GB",8900,6899,10,""],
+["Laptops","Lenovo T570 8/256GB",6700,6699,9,""],
+["Laptops","HP EliteBook 840 G5 i5 8th 256GB",18900,6899,10,""],
+["Laptops","Dell 7490 i7 8th 8/256GB",8900,6899,10,""],
+["Laptops","Lenovo T480 8/256GB",9900,6899,10,""],
+["Laptops","Dell 5570 i5 6th 8/256GB",6200,6199,9,""],
+["Laptops","Lenovo T470S 8/256GB",6400,6399,9,""]
+];
+const C=["Mobiles","Laptops","LED TVs","Refrigerators","Washing Machines","Fans","Speakers","Deep Freezers","Air Conditioners","Motorcycles","Room Coolers","Microwave Ovens","Kitchen Appliances","Airpods"];
+const $=i=>document.getElementById(i);let cart=[],cat="";
+const rs=v=>"Rs "+v.toLocaleString("en-PK");
+const plan=p=>p[3]?`Advance ${rs(p[2])}<b>${rs(p[3])} x ${p[4]} months</b>`:"<b>Qist WhatsApp par poochein</b>";
+function draw(){
+ const q=$("s").value.toLowerCase();
+ const list=P.map((p,i)=>[p,i]).filter(([p])=>(!cat||p[0]==cat)&&p[1].toLowerCase().includes(q));
+ $("shop").className=cat||q?"all":"";
+ $("shop").innerHTML=C.map(c=>{const g=list.filter(([p])=>p[0]==c);if(!g.length)return"";
+ return`<h2>${c}<button class="btn" data-c="${cat?"":c}">${cat?"Show all":"View all"}</button></h2><div class="rail">`+g.map(([p,i])=>`<article class="p"><a class="img" href="#p-${i}">${p[5]?`<img src="${p[5]}" alt="${p[1]}">`:"Photo"}</a><h3><a href="#p-${i}">${p[1]}</a></h3><div class="q">${plan(p)}</div><button class="btn" data-add="${i}">Add to cart</button></article>`).join("")+"</div>"}).join("")
+ ||`<h2>No products here yet</h2><button class="btn" data-c="">Show all</button>`;
+}
+function cartDraw(){$("n").textContent=cart.length;$("list").innerHTML=cart.map((i,k)=>`<li>${P[i][1]} <button data-rm="${k}">Remove</button></li>`).join("")||"<li>Cart is empty. Add a product first.</li>"}
+$("cats").innerHTML=C.map(c=>`<button data-c="${c}">${c}</button>`).join("");
+document.onclick=e=>{const d=e.target.dataset;
+ if(d.c!==undefined){cat=d.c;draw();$("shop").scrollIntoView()}
+ if(d.add){cart.push(+d.add);cartDraw();e.target.textContent="Added"}
+ if(d.rm){cart.splice(+d.rm,1);cartDraw()}};
+$("s").oninput=draw;$("open").onclick=()=>$("d").showModal();$("x").onclick=()=>$("d").close();
+$("send").onclick=()=>{if(!cart.length||!$("nm").value||!$("ph").value)return alert("Product, naam aur phone number zaroori hain.");
+ open("https://wa.me/923453052048?text="+encodeURIComponent(`Order:\n${cart.map(i=>"- "+P[i][1]).join("\n")}\nName: ${$("nm").value}\nPhone: ${$("ph").value}\nAddress: ${$("ad").value}`))};
+function route(){
+ const h=decodeURIComponent(location.hash.slice(1)),pm=h.startsWith("p-"),im=h.startsWith("i-");
+ $("home").hidden=pm||im;$("pv").hidden=!(pm||im);
+ if(pm){const i=+h.slice(2),p=P[i];if(!p)return;
+  const rel=P.map((r,k)=>[r,k]).filter(([r,k])=>r[0]==p[0]&&k!=i).slice(0,6);
+  $("pv").innerHTML=`<div class="pv"><div class="img">${p[5]?`<img src="${p[5]}" alt="${p[1]}">`:"Photo"}</div><div><a href="#top">Home</a><h1>${p[1]}</h1><div class="q">${plan(p)}</div>`+
+  (p[3]?`<table><tr><td>Advance</td><td>${rs(p[2])}</td></tr><tr><td>Monthly qist</td><td>${rs(p[3])}</td></tr><tr><td>Muddat</td><td>${p[4]} months</td></tr><tr><td>Total</td><td>${rs(p[2]+p[3]*p[4])}</td></tr></table>`:"")+
+  `<button class="btn" data-add="${i}">Add to cart</button><a class="btn" href="https://wa.me/923453052048?text=${encodeURIComponent("Mujhe yeh chahiye: "+p[1])}">Order on WhatsApp</a></div></div><h2>Related products</h2><div class="rail">`+
+  rel.map(([r,k])=>`<a class="p" href="#p-${k}"><h3>${r[1]}</h3><div class="q">${plan(r)}</div></a>`).join("")+"</div>"}
+ if(im){const t=h.slice(2);$("pv").innerHTML="";const a=document.createElement("h2");a.textContent=t;const b=document.createElement("p");b.textContent="Is bare mein maloomat ke liye humein WhatsApp karein: +92 345 3052048";$("pv").append(a,b)}
+ if(pm||im)scrollTo(0,0);else if(h)$(h)?.scrollIntoView();
+}
+const B=["Take it home today, pay month by month","Mobiles on easy monthly qist","LED TVs, fridges and washing machines on installments"];let b=0;
+setInterval(()=>{b=(b+1)%B.length;document.querySelector(".hero h1").textContent=B[b]},4000);
+onhashchange=route;draw();cartDraw();route();
+</script></body></html>
